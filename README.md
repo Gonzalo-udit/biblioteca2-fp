@@ -1,6 +1,6 @@
-# Biblioteca-FP v1.0 — Reto 1.2
+# Biblioteca-FP v1.2 — Reto 1.2
 
-Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
+Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles, controlar las fechas de devolución y consultar el historial de préstamos. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
 
 ## 1. Requisitos e instalación
 
@@ -24,11 +24,11 @@ javac -version
 Descomprimir el ZIP o clonar el repositorio. Abrir la carpeta raíz `Biblioteca-FP` en VS Code y ejecutar en la terminal (Windows, Linux o macOS):
 
 ```sh
-javac -encoding UTF-8 -d out src/main/java/biblioteca/Libro.java src/main/java/biblioteca/Biblioteca.java src/main/java/biblioteca/Main.java
+javac -encoding UTF-8 -d out src/main/java/biblioteca/*.java
 java -cp out biblioteca.Main
 ```
 
-`javac` traduce los archivos `.java` a bytecode `.class` en `out/`; `-encoding UTF-8` establece la codificación y `-d out` el destino. `java` ejecuta la clase principal a través de la JVM; `-cp out` indica dónde buscar clases y `biblioteca.Main` incluye el nombre del paquete. Recompilar después de modificar Java.
+`javac` traduce todos los archivos `.java` de la carpeta (`*.java`) a bytecode `.class` en `out/`; `-encoding UTF-8` establece la codificación y `-d out` el destino. `java` ejecuta la clase principal a través de la JVM; `-cp out` indica dónde buscar clases y `biblioteca.Main` incluye el nombre del paquete. Recompilar después de modificar Java.
 
 ## 3. Uso
 
@@ -40,12 +40,14 @@ java -cp out biblioteca.Main
 | 4 | Devolver un libro prestado indicando ID. |
 | 5 | Eliminar un libro disponible por ID. |
 | 6 | Ver préstamos vencidos (devolución en 14 días, formato dd/MM/yyyy). |
+| 7 | Ver el historial de préstamos (completo o de un ID). |
 | 0 | Salir. |
 
 ## 4. Estructura
 
 - `src/main/java/biblioteca/Main.java`: menú y entrada/salida de consola.
 - `src/main/java/biblioteca/Libro.java`: modelo de datos.
+- `src/main/java/biblioteca/Prestamo.java`: registro de un préstamo del historial.
 - `src/main/java/biblioteca/Biblioteca.java`: catálogo, préstamos y validaciones.
 - `docs/`: arquitectura y documentación de las próximas versiones.
 - `tests/`: pruebas iniciales e informes futuros.

@@ -11,8 +11,8 @@ public class Main {
         biblioteca.agregar("La metamorfosis", "Franz Kafka");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.1 ===");
-                                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Ver préstamos vencidos\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.2 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Ver préstamos vencidos\n7. Ver historial\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -50,6 +50,17 @@ public class Main {
                             for (Libro libro : vencidos) {
                                 System.out.printf("%d | %s | %s | vencía el %s%n", libro.id(), libro.titulo(),
                                 libro.prestatario(), libro.fechaDevolucion().format(Biblioteca.FORMATO));
+                            }
+                        }
+                        case "7" -> {
+                            // Si se deja vacío se enseña todo el historial
+                            String texto = leer(entrada, "ID del libro (vacío = todos): ").strip();
+                            var registros = texto.isEmpty() ? biblioteca.historial() : biblioteca.historial(Integer.parseInt(texto));
+                            if (registros.isEmpty()) System.out.println("Historial vacío.");
+                            for (Prestamo p : registros) {
+                                String devuelto = p.pendiente() ? "(pendiente)" : p.fechaDevuelto().format(Biblioteca.FORMATO);
+                                System.out.printf("Libro %d | %s | %s | %s | %s%n", p.idLibro(), p.titulo(), p.persona(),
+                                        p.fechaPrestamo().format(Biblioteca.FORMATO), devuelto);
                             }
                         }
                         case "0" -> { System.out.println("Hasta pronto."); return; }
