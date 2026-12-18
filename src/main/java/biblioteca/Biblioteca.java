@@ -1,5 +1,9 @@
 package biblioteca;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -93,9 +97,53 @@ public class Biblioteca {
         return resultado;
     }
 
+    // Guarda el catálogo en un archivo de texto (v1.3)
+    public void guardar(Path archivo) throws IOException {
+        // Si la carpeta (por ejemplo data/) no existe, la creo
+        if (archivo.getParent() != null) Files.createDirectories(archivo.getParent());
+        List<String> lineas = new ArrayList<>();
+        lineas.add("siguienteId=" + siguienteId);
+        for (Libro l : libros.values()) {
+            // Si el libro está disponible, prestatario y fecha se quedan vacíos
+            String persona = l.disponible() ? "" : l.prestatario();
+            String fecha = l.disponible() ? "" : l.fechaDevolucion().format(FORMATO);
+            lineas.add(l.id() + ";" + l.titulo() + ";" + l.autor() + ";" + persona + ";" + fecha);
+        }
+        Files.write(archivo, lineas, StandardCharsets.UTF_8);
+    }
+
+    // Carga el catálogo desde el archivo. Devuelve false si el archivo no existe.
+    public boolean cargar(Path archivo) throws IOException {
+        if (!Files.exists(archivo)) return false;
+        List<String> lineas = Files.readAllLines(archivo, StandardCharsets.UTF_8);
+        if (lineas.isEmpty() || !lineas.get(0).startsWith("siguienteId=")) {
+            throw new IOException("Falta la línea siguienteId.");
+        }
+        int nuevoSiguiente = Integer.parseInt(lineas.get(0).substring("siguienteId=".length()));
+        // Primero leo todo en un mapa aparte, para no dejar el catálogo a medias si hay un error
+        Map<Integer, Libro> cargados = new LinkedHashMap<>();
+        for (int i = 1; i < lineas.size(); i++) {
+            String[] c = lineas.get(i).split(";", -1);
+            if (c.length != 5) throw new IOException("Línea " + (i + 1) + " incorrecta.");
+            int id = Integer.parseInt(c[0]);
+            String persona = c[3].isEmpty() ? null : c[3];
+            LocalDate fecha = c[4].isEmpty() ? null : LocalDate.parse(c[4], FORMATO);
+            cargados.put(id, new Libro(id, validar(c[1]), validar(c[2]), persona, fecha));
+        }
+        // Si todo ha ido bien, ahora sí lo paso al catálogo
+        libros.clear();
+        libros.putAll(cargados);
+        siguienteId = nuevoSiguiente;
+        return true;
+    }
+
     private static String validar(String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
+        }
+        // El ; separa los campos en el archivo, así que no se puede usar (v1.3)
+        if (texto.contains(";")) {
+            throw new IllegalArgumentException("El texto no puede contener ';'.");
         }
         return texto.strip();
     }
