@@ -25,7 +25,7 @@ public class Biblioteca {
         return new ArrayList<>(libros.values());
     }
 
-        public boolean prestar(int id, String persona) {
+    public boolean prestar(int id, String persona) {
         return prestar(id, persona, LocalDate.now());
     }
 
