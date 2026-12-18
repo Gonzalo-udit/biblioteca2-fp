@@ -1,0 +1,21 @@
+PASS: Alta e identificadores únicos
+PASS: Disponibilidad inicial
+PASS: Préstamo
+PASS: Rechazar préstamo duplicado
+PASS: No eliminar un libro prestado
+PASS: Devolución
+PASS: Rechazar devolución duplicada
+PASS: Eliminar libro disponible
+PASS: ID inexistente
+PASS: Validación de título vacío
+PASS: Fecha de devolución = hoy + 14
+PASS: No vencido el último día
+PASS: Vencido al día siguiente
+PASS: Devolver borra la fecha
+PASS: Sin préstamos vencidos
+PASS: Préstamo registrado
+PASS: Devolución completa el registro
+PASS: Dos préstamos en orden cronológico
+PASS: Préstamo rechazado sin registro
+PASS: Historial de libro eliminado
+20 pruebas superadas.
