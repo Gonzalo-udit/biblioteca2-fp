@@ -1,6 +1,6 @@
-# Biblioteca-FP v1.2 — Reto 1.2
+# Biblioteca-FP v1.3 — Reto 1.2
 
-Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles, controlar las fechas de devolución y consultar el historial de préstamos. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
+Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles, controlar las fechas de devolución y consultar el historial de préstamos. Incluye dos libros de ejemplo al arrancar. Al salir con la opción 0 los datos se guardan en `data/biblioteca.txt` y se vuelven a cargar al arrancar. No requiere Maven, Gradle ni base de datos.
 
 ## 1. Requisitos e instalación
 
@@ -41,7 +41,7 @@ java -cp out biblioteca.Main
 | 5 | Eliminar un libro disponible por ID. |
 | 6 | Ver préstamos vencidos (devolución en 14 días, formato dd/MM/yyyy). |
 | 7 | Ver el historial de préstamos (completo o de un ID). |
-| 0 | Salir. |
+| 0 | Guardar el catálogo en `data/biblioteca.txt` y salir. |
 
 ## 4. Estructura
 
@@ -52,6 +52,7 @@ java -cp out biblioteca.Main
 - `docs/`: arquitectura y documentación de las próximas versiones.
 - `tests/`: pruebas iniciales e informes futuros.
 - `.github/`: plantillas de Issues, PR y guías de ramas, commits, Milestones y Releases.
+- `data/biblioteca.txt`: archivo de datos que se genera al salir (no se sube, está en `.gitignore`).
 - `.gitignore`: excluye binarios, archivos locales y datos generados.
 
 ## 5. Pruebas
