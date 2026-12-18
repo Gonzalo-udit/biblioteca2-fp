@@ -1,5 +1,6 @@
 import biblioteca.Biblioteca;
 import biblioteca.Libro;
+import java.time.LocalDate;
 
 public class BibliotecaTest {
     private static int pruebas = 0;
@@ -26,6 +27,17 @@ public class BibliotecaTest {
         boolean invalido = false;
         try { b.agregar(" ", "Autor"); } catch (IllegalArgumentException ex) { invalido = true; }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
+
+        // v1.1 — Control de devoluciones (#3)
+        Biblioteca d = new Biblioteca();
+        Libro q = d.agregar("Libro Q", "Autor Q");
+        LocalDate dia = LocalDate.of(2027, 1, 1);
+        comprobar(d.prestar(q.id(), "Ana", dia) && d.listar().get(0).fechaDevolucion().equals(LocalDate.of(2027, 1, 15)), "Fecha de devolución = hoy + 14");
+        comprobar(d.listarVencidos(dia.plusDays(14)).isEmpty(), "No vencido el último día");
+        comprobar(d.listarVencidos(dia.plusDays(15)).size() == 1, "Vencido al día siguiente");
+        comprobar(d.devolver(q.id()) && d.listar().get(0).fechaDevolucion() == null, "Devolver borra la fecha");
+        comprobar(d.listarVencidos(dia.plusDays(30)).isEmpty(), "Sin préstamos vencidos");
+        
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
