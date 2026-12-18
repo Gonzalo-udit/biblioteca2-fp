@@ -34,3 +34,26 @@ Por ejemplo, Ana puede tener de plazo hasta el 15/01 y devolverlo el 20/01.
 | `Prestamo.java` | Archivo nuevo con el record. |
 | `Biblioteca.java` | Una lista `historial`; `prestar` y `devolver` apuntan en ella; nuevos métodos `historial()` e `historial(int idLibro)`. |
 | `Main.java` | Nueva opción 7 en el menú. |
+
+## Cuándo se escribe en el historial
+| Qué pasa | Qué se hace en el historial |
+|---|---|
+| Se presta un libro | Se añade un registro con `fechaPrestamo` = hoy y `fechaDevuelto` vacío (pendiente). |
+| Se devuelve el libro | Se busca el último registro pendiente de ese libro y se le pone `fechaDevuelto` = hoy. |
+| El préstamo se rechaza | No se apunta nada. |
+| Se elimina el libro | El historial **no se borra**. Como guarda el título, se sigue entendiendo. |
+
+Los registros se van añadiendo al final de la lista, así que el historial sale siempre
+en **orden cronológico** (del más antiguo al más nuevo).
+
+Como en la v1.1, `prestar` y `devolver` tienen una versión que recibe la fecha de hoy
+como parámetro. Así en las pruebas podemos usar fechas fijas y no dependen del día real.
+
+## Cómo se consulta (opción 7)
+El programa pide un ID. Si lo dejas vacío enseña todo el historial; si escribes un ID,
+solo los préstamos de ese libro. Ejemplo:
+
+    Libro 1 | Don Quijote de la Mancha | Ana  | 03/05/2027 | 10/05/2027
+    Libro 1 | Don Quijote de la Mancha | Luis | 12/05/2027 | (pendiente)
+
+Si no hay nada que enseñar, sale «Historial vacío.».
