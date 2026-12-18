@@ -1,7 +1,9 @@
 package biblioteca;
 
-/** Modelo inmutable de un libro del catálogo. */
-public record Libro(int id, String titulo, String autor, String prestatario) {
+import java.time.LocalDate;
+
+
+public record Libro(int id, String titulo, String autor, String prestatario, LocalDate fechaDevolucion) {
     public boolean disponible() {
         return prestatario == null;
     }

@@ -16,5 +16,8 @@ Ejecutar las pruebas automatizadas indicadas en el README principal. No requiere
 | T08 | Introducir ID inexistente o texto en lugar del ID | Mensaje de error; el programa continúa. |
 | T09 | Introducir título vacío | Alta rechazada. |
 | T10 | Salir y reiniciar | Se restaura el catálogo inicial (no hay persistencia). |
+| T11 | Prestar un libro y listar | Muestra «devolver antes del» con la fecha de hoy + 14 días. |
+| T12 | Opción 6 sin préstamos pasados de fecha | «No hay préstamos vencidos.» |
+| T13 | Devolver el libro y listar | Disponible, sin fecha de devolución. |
 
 Para cada nueva Milestone, añadir casos de prueba y registrar resultados esperados, obtenidos y PASS/FAIL.

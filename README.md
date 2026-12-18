@@ -39,6 +39,7 @@ java -cp out biblioteca.Main
 | 3 | Prestar un libro disponible indicando ID y prestatario. |
 | 4 | Devolver un libro prestado indicando ID. |
 | 5 | Eliminar un libro disponible por ID. |
+| 6 | Ver préstamos vencidos (devolución en 14 días, formato dd/MM/yyyy). |
 | 0 | Salir. |
 
 ## 4. Estructura
