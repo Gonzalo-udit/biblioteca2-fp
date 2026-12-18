@@ -15,11 +15,13 @@ Ejecutar las pruebas automatizadas indicadas en el README principal. No requiere
 | T07 | Eliminar libro disponible | Desaparece del catálogo. |
 | T08 | Introducir ID inexistente o texto en lugar del ID | Mensaje de error; el programa continúa. |
 | T09 | Introducir título vacío | Alta rechazada. |
-| T10 | Salir y reiniciar | Se restaura el catálogo inicial (no hay persistencia). |
+| T10 | Salir con 0 y reiniciar | Se conservan los libros, los préstamos y sus fechas (v1.3). Si no existe `data/biblioteca.txt`, salen los dos libros de ejemplo. |
 | T11 | Prestar un libro y listar | Muestra «devolver antes del» con la fecha de hoy + 14 días. |
 | T12 | Opción 6 sin préstamos pasados de fecha | «No hay préstamos vencidos.» |
 | T13 | Devolver el libro y listar | Disponible, sin fecha de devolución. |
 | T14 | Prestar y devolver un libro y usar la opción 7 | Sale el préstamo con la fecha de préstamo y la de devolución. |
 | T15 | Opción 7 con un ID sin préstamos | «Historial vacío.» |
+| T16 | Escribir «basura» en `data/biblioteca.txt` y arrancar | Mensaje de error y se usan los dos libros de ejemplo; el programa continúa. |
+| T17 | Añadir un libro con «;» en el título | «Entrada no válida: El texto no puede contener ';'.» |
 
 Para cada nueva Milestone, añadir casos de prueba y registrar resultados esperados, obtenidos y PASS/FAIL.
