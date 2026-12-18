@@ -37,7 +37,20 @@ public class BibliotecaTest {
         comprobar(d.listarVencidos(dia.plusDays(15)).size() == 1, "Vencido al día siguiente");
         comprobar(d.devolver(q.id()) && d.listar().get(0).fechaDevolucion() == null, "Devolver borra la fecha");
         comprobar(d.listarVencidos(dia.plusDays(30)).isEmpty(), "Sin préstamos vencidos");
-        
+
+        // v1.2 — Historial de préstamos (#12)
+        Biblioteca h = new Biblioteca();
+        Libro x = h.agregar("Libro X", "Autor X");
+        h.prestar(x.id(), "Ana", dia);
+        comprobar(h.historial().size() == 1 && h.historial().get(0).pendiente(), "Préstamo registrado");
+        h.devolver(x.id(), dia.plusDays(5));
+        comprobar(dia.plusDays(5).equals(h.historial().get(0).fechaDevuelto()), "Devolución completa el registro");
+        h.prestar(x.id(), "Luis", dia.plusDays(6));
+        comprobar(h.historial(x.id()).size() == 2 && h.historial(x.id()).get(1).persona().equals("Luis"), "Dos préstamos en orden cronológico");
+        comprobar(!h.prestar(x.id(), "Eva", dia.plusDays(7)) && h.historial().size() == 2, "Préstamo rechazado sin registro");
+        h.devolver(x.id(), dia.plusDays(8));
+        comprobar(h.eliminar(x.id()) && h.historial(x.id()).get(0).titulo().equals("Libro X"), "Historial de libro eliminado");
+
         System.out.println(pruebas + " pruebas superadas.");
     }
 }
