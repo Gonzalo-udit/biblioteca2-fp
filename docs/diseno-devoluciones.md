@@ -26,3 +26,21 @@ Un préstamo está vencido cuando la fecha de hoy es **posterior** a la fecha de
 | `Libro.java` | Nuevo campo `fechaDevolucion` (`LocalDate`). |
 | `Biblioteca.java` | `prestar` calcula la fecha, `devolver` la borra y nuevo método `listarVencidos(LocalDate hoy)`. |
 | `Main.java` | El listado muestra la fecha y nueva opción 6 del menú. |
+
+## Cómo se prueba sin esperar días reales
+Los métodos reciben la fecha de hoy como parámetro:
+- `prestar(id, persona, hoy)` calcula la fecha de devolución a partir de `hoy`.
+- `listarVencidos(hoy)` compara con la fecha que se le pasa.
+
+Así, las pruebas usan fechas fijas (por ejemplo, `LocalDate.of(2027, 1, 1)`) y no
+dependen de la fecha real del ordenador. El método `prestar(id, persona)` de siempre
+se mantiene y usa la fecha real (`LocalDate.now()`), para no romper las pruebas existentes.
+
+### Casos previstos
+| Caso | Resultado esperado |
+|---|---|
+| Prestar el 01/01/2027 | Fecha de devolución 15/01/2027 |
+| Consultar el 15/01/2027 | No vencido |
+| Consultar el 16/01/2027 | Vencido |
+| Devolver el libro | La fecha se borra |
+| Ningún préstamo pasado de fecha | Lista de vencidos vacía |
