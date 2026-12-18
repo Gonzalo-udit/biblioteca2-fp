@@ -1,18 +1,30 @@
 package biblioteca;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Scanner;
 import java.time.LocalDate;
 
 /** Interfaz de consola. */
 public class Main {
+    // Archivo donde se guarda el catálogo (v1.3)
+    private static final Path ARCHIVO = Path.of("data", "biblioteca.txt");
+
     public static void main(String[] args) {
         Biblioteca biblioteca = new Biblioteca();
-        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
-        biblioteca.agregar("La metamorfosis", "Franz Kafka");
+        try {
+            // Si no hay archivo, uso los libros de ejemplo como antes
+            if (!biblioteca.cargar(ARCHIVO)) cargarEjemplos(biblioteca);
+        } catch (IOException | RuntimeException ex) {
+            // Archivo roto: aviso y sigo con el catálogo inicial
+            System.out.println("No se pudo leer " + ARCHIVO + ": " + ex.getMessage() + " Se usa el catálogo inicial.");
+            biblioteca = new Biblioteca();
+            cargarEjemplos(biblioteca);
+        }
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.2 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Ver préstamos vencidos\n7. Ver historial\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.3 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Ver préstamos vencidos\n7. Ver historial\n0. Guardar y salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -63,7 +75,16 @@ public class Main {
                                         p.fechaPrestamo().format(Biblioteca.FORMATO), devuelto);
                             }
                         }
-                        case "0" -> { System.out.println("Hasta pronto."); return; }
+                        case "0" -> {
+                            try {
+                                biblioteca.guardar(ARCHIVO);
+                                System.out.println("Catálogo guardado en " + ARCHIVO + ".");
+                            } catch (IOException ex) {
+                                System.out.println("No se pudo guardar: " + ex.getMessage());
+                            }
+                            System.out.println("Hasta pronto.");
+                            return;
+                        }
                         default -> System.out.println("Opción no válida.");
                     }
                 } catch (IllegalArgumentException ex) {
@@ -73,6 +94,11 @@ public class Main {
                 }
             }
         }
+    }
+
+    private static void cargarEjemplos(Biblioteca biblioteca) {
+        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
+        biblioteca.agregar("La metamorfosis", "Franz Kafka");
     }
 
     private static String leer(Scanner entrada, String mensaje) {
