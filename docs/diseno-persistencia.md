@@ -46,3 +46,27 @@ guardar más adelante en otro archivo (por ejemplo `data/historial.txt`).
 | `Biblioteca.java` | Nuevos métodos `guardar(Path)` y `cargar(Path)`; `validar` rechaza el `;`. |
 | `Main.java` | Carga el archivo al arrancar y lo guarda al salir con 0. |
 | `data/biblioteca.txt` | Archivo que se genera solo (no se sube a GitHub). |
+
+## Cuándo se carga y cuándo se guarda
+| Momento | Qué pasa |
+|---|---|
+| Arrancar el programa y **existe** `data/biblioteca.txt` | Se cargan los libros del archivo. |
+| Arrancar y **no existe** el archivo (por ejemplo, la primera vez) | Se usan los dos libros de ejemplo, como antes. |
+| Arrancar y el archivo **está roto** (corrupto) | Sale un mensaje de error y se usan los dos libros de ejemplo. El programa **no se cierra**. |
+| Salir con la opción 0 | Se guarda el catálogo (si no existe la carpeta `data/`, se crea). |
+
+Consideramos que el archivo está roto si: falta la línea `siguienteId`, alguna línea no tiene
+5 campos, un ID o una fecha no se pueden leer, o un título/autor está vacío.
+
+Para no dejar el catálogo a medias, primero se lee todo el archivo en un mapa aparte y,
+solo si todo está bien, se pasa al catálogo de verdad.
+
+**Ojo:** si se cierra el programa de otra forma (por ejemplo con Ctrl+C), no se guarda.
+
+## Cambio en el caso T10
+- **Antes (v1.0):** «Salir y reiniciar → se restaura el catálogo inicial (no hay persistencia)».
+- **Ahora (v1.3):** «Salir con 0 y reiniciar → se conservan los libros, los préstamos y sus fechas».
+
+## Cómo se prueba
+Las pruebas usan **archivos temporales** (`Files.createTempFile`), que se crean y se borran
+solos, así no tocan nuestro `data/biblioteca.txt` de verdad.
