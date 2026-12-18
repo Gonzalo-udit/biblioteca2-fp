@@ -24,7 +24,8 @@ public class Biblioteca {
     public List<Libro> listar() {
         return new ArrayList<>(libros.values());
     }
-
+    
+    //Sobrecarga de "prestas"
     public boolean prestar(int id, String persona) {
         return prestar(id, persona, LocalDate.now());
     }
