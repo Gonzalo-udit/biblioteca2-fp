@@ -1,5 +1,7 @@
 import biblioteca.Biblioteca;
 import biblioteca.Libro;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 
 public class BibliotecaTest {
@@ -50,6 +52,29 @@ public class BibliotecaTest {
         comprobar(!h.prestar(x.id(), "Eva", dia.plusDays(7)) && h.historial().size() == 2, "Préstamo rechazado sin registro");
         h.devolver(x.id(), dia.plusDays(8));
         comprobar(h.eliminar(x.id()) && h.historial(x.id()).get(0).titulo().equals("Libro X"), "Historial de libro eliminado");
+
+        // v1.3 — Persistencia (#15). Uso archivos temporales para no tocar data/biblioteca.txt
+        try {
+            Path tmp = Files.createTempFile("biblioteca", ".txt");
+            Biblioteca g = new Biblioteca();
+            g.agregar("Cañón y año", "Autora Ñ");
+            Libro y = g.agregar("Libro Y", "Autor Y");
+            g.prestar(y.id(), "Ana", dia);
+            g.guardar(tmp);
+            Biblioteca c2 = new Biblioteca();
+            comprobar(c2.cargar(tmp) && c2.listar().size() == 2 && "Ana".equals(c2.listar().get(1).prestatario())
+                    && LocalDate.of(2027, 1, 15).equals(c2.listar().get(1).fechaDevolucion()), "Guardar y cargar conserva libros y prestatarios");
+            comprobar(c2.listar().get(0).titulo().equals("Cañón y año"), "Título con tildes");
+            comprobar(c2.agregar("Nuevo", "Autor").id() == 3, "ID siguiente correcto");
+            comprobar(!new Biblioteca().cargar(tmp.resolveSibling("no-existe-" + System.nanoTime() + ".txt")), "Archivo inexistente");
+            Files.writeString(tmp, "basura");
+            boolean error = false;
+            try { new Biblioteca().cargar(tmp); } catch (Exception ex) { error = true; }
+            comprobar(error, "Archivo corrupto");
+            Files.deleteIfExists(tmp);
+        } catch (java.io.IOException ex) {
+            throw new AssertionError("Error de E/S en las pruebas: " + ex.getMessage());
+        }
 
         System.out.println(pruebas + " pruebas superadas.");
     }
